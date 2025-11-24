@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawPal - Pet Care Services</title>
+    <style>
+        /* Import existing styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #007bff;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #007bff;
+            color: #007bff;
+        }
+
+        .btn-outline:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Service Grid */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .radio-option {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .radio-option.selected {
+            border-color: #007bff;
+            background: #e7f3ff;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        .loader.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #007bff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+            }
+        }
+
+        /* Auth required elements */
+        .nav-auth-required {
+            display: none;
+        }
+
+        .important-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+
+        .api-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">🐾 PawPal</div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home'); return false;">Home</a>
+                    <a href="#" onclick="showPage('services'); return false;" class="nav-auth-required">Services</a>
+                    <a href="#" onclick="showPage('profile'); return false;" class="nav-auth-required">My Profile</a>
+                    <button class="btn btn-outline nav-guest-only" onclick="showPage('login'); return false;">Login</button>
+                    <button class="btn btn-primary nav-guest-only" onclick="showPage('signup'); return false;">Sign Up</button>
+                    <div class="nav-auth-required" style="display: none; align-items: center; gap: 10px;">
+                        <span id="navUserName"></span>
+                        <button class="btn btn-outline" onclick="logout(); return false;">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alert Container -->
+    <div class="container">
+        <div id="alertContainer"></div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <div class="hero">
+                <h1>Welcome to PawPal</h1>
+                <p>Connecting Pet Owners with Trusted Pet Care Professionals</p>
+                <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1rem 2rem;" onclick="showPage('signup')">Get Started</button>
+            </div>
+
+            <div class="important-note">
+                <strong>🌐 Cloud Storage Deployment</strong><br>
+                This is the static version of PawPal deployed on Google Cloud Storage.<br>
+                Backend API: VM User Service at http://34.9.57.25:3001
+            </div>
+
+            <h2 style="text-align: center; margin: 3rem 0;">Our Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚶</div>
+                    <h3>Dog Walking</h3>
+                    <p>Professional dog walkers for daily exercise</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3>Pet Boarding</h3>
+                    <p>Safe and loving home environment</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3>Day Care</h3>
+                    <p>Daytime care while you're at work</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✅</div>
+                    <h3>Drop-in Visits</h3>
+                    <p>Quick check-ins and feeding</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2>Login to PawPal</h2>
+                <div class="api-info">
+                    <strong>Backend API:</strong> http://34.9.57.25:3001<br>
+                    <strong>Note:</strong> CORS must be enabled on the VM service
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Name <span style="color: red;">*</span></label>
+                        <input type="text" id="loginName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span style="color: red;">*</span></label>
+                        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                    <p style="color: #666; font-size: 0.9em;">
+                        Note: Password authentication is disabled. Login with name and email.
+                    </p>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="showPage('signup'); return false;">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup" class="page">
+        <div class="container">
+            <div class="form-container">
+                <h2>Create Your Account</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label>Name <span style="color: red;">*</span></label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email <span style="color: red;">*</span></label>
+                        <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Account Type <span style="color: red;">*</span></label>
+                        <div class="radio-group">
+                            <div class="radio-option selected" onclick="selectAccountType(this, 'owner')">
+                                <div>🏠</div>
+                                <div>Pet Owner</div>
+                            </div>
+                            <div class="radio-option" onclick="selectAccountType(this, 'walker')">
+                                <div>🚶</div>
+                                <div>Pet Walker</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Phone <span style="color: red;">*</span></label>
+                        <input type="tel" id="signupPhone" placeholder="15551234567" pattern="^\+?[1-9]\d{0,15}$" required>
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            Format: Digits only, no dashes (e.g., 15551234567)
+                        </small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Location <span style="color: red;">*</span></label>
+                        <input type="text" id="signupLocation" placeholder="City, State" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Profile Image URL <span style="color: red;">*</span></label>
+                        <input type="url" id="signupProfileImage" placeholder="https://example.com/photo.jpg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Bio <span style="color: red;">*</span></label>
+                        <textarea id="signupBio" rows="3" placeholder="Tell us about yourself..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? <a href="#" onclick="showPage('login'); return false;">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <div class="container">
+            <h2>Book a Service</h2>
+            <div class="form-container">
+                <p>Select a service and find available walkers in your area.</p>
+                <button class="btn btn-primary" style="width: 100%;">Find Walkers</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile" class="page">
+        <div class="container">
+            <h2>My Profile</h2>
+            <div class="form-container">
+                <div id="profileInfo">
+                    <p>Loading profile...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 PawPal. Deployed on Google Cloud Storage.</p>
+            <p style="font-size: 0.9em; margin-top: 0.5rem;">Backend API: http://34.9.57.25:3001</p>
+        </div>
+    </footer>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://34.9.57.25:3001/api';
+        
+        // State
+        let currentUser = null;
+        let selectedAccountType = 'owner';
+
+        // Page Navigation
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+        }
+
+        // Alert Functions
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type} show`;
+            alert.textContent = message;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Loader
+        function showLoader(show) {
+            const loader = document.getElementById('loader');
+            if (show) {
+                loader.classList.add('show');
+            } else {
+                loader.classList.remove('show');
+            }
+        }
+
+        // Account Type Selection
+        function selectAccountType(element, type) {
+            document.querySelectorAll('.radio-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedAccountType = type;
+        }
+
+        // Update UI for logged in user
+        function updateUIForLoggedInUser() {
+            document.querySelectorAll('.nav-guest-only').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.nav-auth-required').forEach(el => {
+                el.style.display = 'flex';
+            });
+            
+            const navUserName = document.getElementById('navUserName');
+            if (navUserName && currentUser) {
+                navUserName.textContent = `Welcome, ${currentUser.name}`;
+            }
+        }
+
+        // Update UI for guest user
+        function updateUIForGuestUser() {
+            document.querySelectorAll('.nav-guest-only').forEach(el => {
+                el.style.display = 'inline-block';
+            });
+            
+            document.querySelectorAll('.nav-auth-required').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            currentUser = null;
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('loginName').value.trim();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            
+            showLoader(true);
+            
+            try {
+                // Search for user
+                const searchResponse = await fetch(`${API_BASE_URL}/users/search?q=${encodeURIComponent(email)}`);
+                
+                if (!searchResponse.ok) {
+                    throw new Error('Failed to search for user');
+                }
+                
+                const searchData = await searchResponse.json();
+                const users = searchData.data || [];
+                
+                // Find matching user
+                const user = users.find(u => 
+                    u.email.toLowerCase() === email && 
+                    u.name.toLowerCase() === name.toLowerCase()
+                );
+                
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    updateUIForLoggedInUser();
+                    showAlert('Login successful! Welcome back, ' + user.name, 'success');
+                    showPage('home');
+                } else {
+                    showAlert('Login failed. Please check your name and email.', 'error');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showAlert('Login failed. The backend service may be unreachable. Check CORS settings.', 'error');
+            } finally {
+                showLoader(false);
+            }
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const userData = {
+                name: document.getElementById('signupName').value.trim(),
+                email: document.getElementById('signupEmail').value.trim().toLowerCase(),
+                role: selectedAccountType,
+                phone: document.getElementById('signupPhone').value.trim(),
+                location: document.getElementById('signupLocation').value.trim(),
+                profile_image_url: document.getElementById('signupProfileImage').value.trim(),
+                bio: document.getElementById('signupBio').value.trim()
+            };
+            
+            // Validate phone format
+            const phoneRegex = /^\+?[1-9]\d{0,15}$/;
+            if (!phoneRegex.test(userData.phone)) {
+                showAlert('Invalid phone format! Use digits only (no dashes or spaces)', 'error');
+                return;
+            }
+            
+            showLoader(true);
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/users`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await response.json();
+                
+                if (response.status === 201 || response.status === 200) {
+                    showAlert('Account created successfully! You can now login.', 'success');
+                    showPage('login');
+                    // Pre-fill login form
+                    document.getElementById('loginName').value = userData.name;
+                    document.getElementById('loginEmail').value = userData.email;
+                } else if (response.status === 409) {
+                    showAlert('Email already exists. Please use a different email.', 'error');
+                } else if (response.status === 400) {
+                    const details = data.details || [];
+                    let errorMsg = 'Validation error: ';
+                    if (details.length > 0) {
+                        errorMsg += details.map(d => d.message).join(', ');
+                    } else {
+                        errorMsg += data.message || 'Invalid input';
+                    }
+                    showAlert(errorMsg, 'error');
+                } else {
+                    showAlert('Registration failed. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                showAlert('Registration failed. The backend service may be unreachable. Check CORS settings.', 'error');
+            } finally {
+                showLoader(false);
+            }
+        });
+
+        // Logout function
+        async function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUIForGuestUser();
+            showAlert('You have been logged out.', 'info');
+            showPage('home');
+        }
+
+        // Check login status on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    updateUIForLoggedInUser();
+                } catch (e) {
+                    console.error('Failed to parse saved user:', e);
+                    updateUIForGuestUser();
+                }
+            } else {
+                updateUIForGuestUser();
+            }
+        });
+
+        // Display API connection info
+        console.log('PawPal Static Web App');
+        console.log('Backend API:', API_BASE_URL);
+        console.log('Note: CORS must be enabled on the backend for this to work');
+    </script>
+</body>
+</html>
